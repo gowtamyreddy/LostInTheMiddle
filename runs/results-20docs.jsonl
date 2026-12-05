@@ -1,0 +1,36 @@
+{"id": "q01", "position": "start", "question": "What fuel does the Zorbian fleet use?", "answer": "crystallized helium", "reply": "Crystallized helium", "correct": true}
+{"id": "q01", "position": "middle", "question": "What fuel does the Zorbian fleet use?", "answer": "crystallized helium", "reply": "plasma cells charged at orbital stations", "correct": false}
+{"id": "q01", "position": "end", "question": "What fuel does the Zorbian fleet use?", "answer": "crystallized helium", "reply": "solid rocket boosters", "correct": false}
+{"id": "q02", "position": "start", "question": "Which river flows through the city of Talmer?", "answer": "the Voss river", "reply": "Voss River", "correct": true}
+{"id": "q02", "position": "middle", "question": "Which river flows through the city of Talmer?", "answer": "the Voss river", "reply": "The river that flows through the city of Talmer is the Voss river.", "correct": true}
+{"id": "q02", "position": "end", "question": "Which river flows through the city of Talmer?", "answer": "the Voss river", "reply": "Voss river", "correct": true}
+{"id": "q03", "position": "start", "question": "What is the main export of the island of Kessra?", "answer": "blue glass", "reply": "Blue glass", "correct": true}
+{"id": "q03", "position": "middle", "question": "What is the main export of the island of Kessra?", "answer": "blue glass", "reply": "blue glass", "correct": true}
+{"id": "q03", "position": "end", "question": "What is the main export of the island of Kessra?", "answer": "blue glass", "reply": "Blue glass", "correct": true}
+{"id": "q04", "position": "start", "question": "Who founded the Meridian Watch company?", "answer": "Elena Voss", "reply": "Elena Voss", "correct": true}
+{"id": "q04", "position": "middle", "question": "Who founded the Meridian Watch company?", "answer": "Elena Voss", "reply": "Elena Voss", "correct": true}
+{"id": "q04", "position": "end", "question": "Who founded the Meridian Watch company?", "answer": "Elena Voss", "reply": "Elena Voss", "correct": true}
+{"id": "q05", "position": "start", "question": "What color are the sails of the racing yacht Windrider?", "answer": "crimson", "reply": "crimson", "correct": true}
+{"id": "q05", "position": "middle", "question": "What color are the sails of the racing yacht Windrider?", "answer": "crimson", "reply": "bright yellow", "correct": false}
+{"id": "q05", "position": "end", "question": "What color are the sails of the racing yacht Windrider?", "answer": "crimson", "reply": "crimson", "correct": true}
+{"id": "q06", "position": "start", "question": "Which mountain is the highest in the Karth range?", "answer": "Mount Soren", "reply": "Mount Soren", "correct": true}
+{"id": "q06", "position": "middle", "question": "Which mountain is the highest in the Karth range?", "answer": "Mount Soren", "reply": "Mount Soren", "correct": true}
+{"id": "q06", "position": "end", "question": "Which mountain is the highest in the Karth range?", "answer": "Mount Soren", "reply": "Mount Soren", "correct": true}
+{"id": "q07", "position": "start", "question": "What does the medicine Corvax treat?", "answer": "sleeplessness", "reply": "Sleeplessness", "correct": true}
+{"id": "q07", "position": "middle", "question": "What does the medicine Corvax treat?", "answer": "sleeplessness", "reply": "Migraines", "correct": false}
+{"id": "q07", "position": "end", "question": "What does the medicine Corvax treat?", "answer": "sleeplessness", "reply": "Sleeplessness", "correct": true}
+{"id": "q08", "position": "start", "question": "Which instrument did composer Arlen Voss play?", "answer": "the cello", "reply": "The composer Arlen Voss played the cello.", "correct": true}
+{"id": "q08", "position": "middle", "question": "Which instrument did composer Arlen Voss play?", "answer": "the cello", "reply": "The composer Arlen Voss played the **bassoon**.", "correct": false}
+{"id": "q08", "position": "end", "question": "Which instrument did composer Arlen Voss play?", "answer": "the cello", "reply": "The composer Arlen Voss played the cello.", "correct": true}
+{"id": "q09", "position": "start", "question": "What is the capital of the province of Drelmar?", "answer": "Karn", "reply": "Karn", "correct": true}
+{"id": "q09", "position": "middle", "question": "What is the capital of the province of Drelmar?", "answer": "Karn", "reply": "Dunmore", "correct": false}
+{"id": "q09", "position": "end", "question": "What is the capital of the province of Drelmar?", "answer": "Karn", "reply": "Karn", "correct": true}
+{"id": "q10", "position": "start", "question": "Which metal is the statue of the harbor guardian made from?", "answer": "bronze", "reply": "bronze", "correct": true}
+{"id": "q10", "position": "middle", "question": "Which metal is the statue of the harbor guardian made from?", "answer": "bronze", "reply": "bronze", "correct": true}
+{"id": "q10", "position": "end", "question": "Which metal is the statue of the harbor guardian made from?", "answer": "bronze", "reply": "bronze", "correct": true}
+{"id": "q11", "position": "start", "question": "What year did the first train cross the Voss bridge?", "answer": "1876", "reply": "1876", "correct": true}
+{"id": "q11", "position": "middle", "question": "What year did the first train cross the Voss bridge?", "answer": "1876", "reply": "1879", "correct": false}
+{"id": "q11", "position": "end", "question": "What year did the first train cross the Voss bridge?", "answer": "1876", "reply": "1876", "correct": true}
+{"id": "q12", "position": "start", "question": "Which bird is the symbol of the island of Merrin?", "answer": "the white tern", "reply": "The white tern is the symbol of the island of Merrin.", "correct": true}
+{"id": "q12", "position": "middle", "question": "Which bird is the symbol of the island of Merrin?", "answer": "the white tern", "reply": "The white tern is the symbol of the island of Merrin.", "correct": true}
+{"id": "q12", "position": "end", "question": "Which bird is the symbol of the island of Merrin?", "answer": "the white tern", "reply": "The white tern is the symbol of the island of Merrin.", "correct": true}

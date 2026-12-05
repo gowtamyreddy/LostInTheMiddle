@@ -51,6 +51,13 @@ def build_messages(question, docs, prompt="direct"):
             "the question. Then give the answer on a line "
             "starting with 'Answer:'."
         )
+    elif prompt == "cite":
+        system = (
+            "Answer the question using only the documents "
+            "below. Give your answer on one line in this "
+            "format: 'Document N: answer', where N is the "
+            "number of the document that answers the question."
+        )
     else:
         system = (
             "Answer the question using only the documents "
@@ -93,8 +100,16 @@ def run_case(tok, model, question, docs, max_new_tokens=40, prompt="direct"):
     return reply.strip()
 
 
+def cited_doc(reply):
+    """Document number from a 'Document N' or 'Document: N', or None."""
+    import re
+
+    m = re.search(r"document\s*:?\s*(\d+)", reply.lower())
+    return int(m.group(1)) if m else None
+
+
 def final_answer(reply):
-    """Text after the 'Answer:' line, if the model gave one.
+    """The answer part of the reply, not the citation or quote.
 
     The quote prompt asks the model to quote a document first.
     Scoring the whole reply would count a correct quote as a
@@ -102,6 +117,12 @@ def final_answer(reply):
     scorer measures the final answer only. Falls back to the
     whole reply when no Answer: line is present.
     """
+    import re
+
+    m = re.search(r"document\s*:?\s*\d+\s*:\s*(.*)", reply.lower(),
+                  re.DOTALL)
+    if m:
+        return m.group(1)
     idx = reply.lower().find("answer:")
     if idx == -1:
         return reply
@@ -126,6 +147,7 @@ def score(reply, answer):
 
 def evaluate(tok, model, cases, out_path, n_docs=9, prompt="direct"):
     max_tokens = 120 if prompt == "quote" else 40
+    gold_idx = {"start": 1, "middle": n_docs // 2 + 1, "end": n_docs}
     results = []
     for case in cases:
         for position in POSITIONS:
@@ -135,11 +157,18 @@ def evaluate(tok, model, cases, out_path, n_docs=9, prompt="direct"):
                 max_new_tokens=max_tokens, prompt=prompt,
             )
             correct = score(reply, case["answer"])
+            cited = cited_doc(reply)
             results.append(
                 {
                     "id": case["id"],
                     "position": position,
                     "prompt": prompt,
+                    "gold_doc": gold_idx[position],
+                    "cited_doc": cited,
+                    "cited_correct": (
+                        cited == gold_idx[position]
+                        if cited is not None else None
+                    ),
                     "question": case["question"],
                     "answer": case["answer"],
                     "reply": reply,
@@ -160,6 +189,14 @@ def evaluate(tok, model, cases, out_path, n_docs=9, prompt="direct"):
         acc = sum(r["correct"] for r in subset) / len(subset)
         print(f"{position:6s} accuracy {acc:.3f} "
               f"({sum(r['correct'] for r in subset)}/{len(subset)})")
+    cited = [r for r in results if r["cited_correct"] is not None]
+    if cited:
+        for position in POSITIONS:
+            subset = [r for r in cited if r["position"] == position]
+            if subset:
+                acc = sum(r["cited_correct"] for r in subset) / len(subset)
+                print(f"{position:6s} cited-doc {acc:.3f} "
+                      f"({sum(r['cited_correct'] for r in subset)}/{len(subset)})")
     return results
 
 
@@ -168,7 +205,7 @@ def main():
     parser.add_argument("--model", default=MODEL_ID)
     parser.add_argument("--questions", type=int, default=None)
     parser.add_argument("--num-docs", type=int, default=9)
-    parser.add_argument("--prompt", choices=["direct", "quote"],
+    parser.add_argument("--prompt", choices=["direct", "quote", "cite"],
                         default="direct")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--out", default=None)

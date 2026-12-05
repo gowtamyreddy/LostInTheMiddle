@@ -38,12 +38,18 @@ python3 -m venv .venv
 .venv/bin/python harness.py            # full run, 12 questions x 3 positions, 9 docs
 .venv/bin/python harness.py --num-docs 20   # same, with 20 documents
 .venv/bin/python harness.py --num-docs 20 --prompt quote   # quote the supporting doc first
+.venv/bin/python harness.py --num-docs 20 --prompt cite    # answer as 'Document N: answer'
+.venv/bin/python rerank.py   # BM25-rank the 20 docs first, then read (direct prompt)
+.venv/bin/python rerank.py --ranker-only   # ranker metrics only, no model
 .venv/bin/python harness.py --smoke    # 1 question, checks it runs
 ```
 
 The `quote` prompt asks the model to quote the document that
 answers the question, then give the answer on an `Answer:`
-line. Scoring measures the final answer only, not the quote.
+line. The `cite` prompt asks for one line, `Document N:
+answer`, forcing the model to choose a document before
+answering. Scoring measures the final answer only, not the
+quote or the citation.
 
 On a Mac, install torch without the `--index-url` flag:
 `.venv/bin/python -m pip install torch`
@@ -59,3 +65,13 @@ printed at the end.
   See `docs/lostinthemiddle_20docs_2026-11-25.md`.
 - 20 documents, quote-first prompt: start 12/12, middle 7/12,
   end 11/12. See `docs/lostinthemiddle_20docs_quote_2026-11-26.md`.
+- 20 documents, cite-first prompt: start 11/12, middle 1/12,
+  end 10/12. See `docs/lostinthemiddle_20docs_cite_2026-11-27.md`.
+- 9 documents, cite-first prompt: start 10/12, middle 7/12,
+  end 11/12. See `docs/lostinthemiddle_9docs_cite_2026-12-02.md`.
+- Cross-run analysis: all 30 middle misses checked, none is
+  a hallucination. See
+  `docs/lostinthemiddle_crossrun_analysis_2026-12-02.md`.
+- 20 documents, BM25 rerank first: reader 12/12, gold ranked
+  1st in 9/12 and top 3 in 12/12, MRR 0.875. See
+  `docs/lostinthemiddle_20docs_rerank_2026-12-04.md`.
