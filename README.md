@@ -41,6 +41,8 @@ python3 -m venv .venv
 .venv/bin/python harness.py --num-docs 20 --prompt cite    # answer as 'Document N: answer'
 .venv/bin/python rerank.py   # BM25-rank the 20 docs first, then read (direct prompt)
 .venv/bin/python rerank.py --ranker-only   # ranker metrics only, no model
+.venv/bin/python rerank.py --top-k 5   # rank, then feed only the top 5 docs
+.venv/bin/python rerank.py --top-k 3 --out runs/results-20docs-rerank-top3.jsonl   # top 3 only
 .venv/bin/python harness.py --smoke    # 1 question, checks it runs
 ```
 
@@ -75,3 +77,9 @@ printed at the end.
 - 20 documents, BM25 rerank first: reader 12/12, gold ranked
   1st in 9/12 and top 3 in 12/12, MRR 0.875. See
   `docs/lostinthemiddle_20docs_rerank_2026-12-04.md`.
+- 20 documents, BM25 rerank then top 5 only: reader 12/12,
+  gold inside the top 5 in 12/12. See
+  `docs/lostinthemiddle_20docs_rerank_top5_2026-12-10.md`.
+- 20 documents, BM25 rerank then top 3 only: reader 12/12,
+  gold inside the top 3 in 12/12. See
+  `docs/lostinthemiddle_20docs_rerank_top3_2026-12-13.md`.

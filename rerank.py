@@ -22,8 +22,10 @@ Two parts:
       with the direct prompt, 12 generations, scored by the
       harness scorer.
 
-Run: .venv/bin/python rerank.py [--ranker-only]
-Writes runs/results-20docs-rerank.jsonl.
+Run: .venv/bin/python rerank.py [--ranker-only] [--top-k 5]
+Writes runs/results-20docs-rerank.jsonl (or the --out path).
+With --top-k 5, only the top 5 ranked docs are fed to the
+model; the ranking itself is still computed over all 20.
 """
 from __future__ import annotations
 
@@ -98,6 +100,9 @@ def main():
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--questions", type=int, default=None)
     parser.add_argument("--ranker-only", action="store_true")
+    parser.add_argument("--top-k", type=int, default=None,
+                        help="Feed only the top k ranked docs to the "
+                        "model (default: all 20)")
     parser.add_argument("--out", default="runs/results-20docs-rerank.jsonl")
     parser.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
@@ -106,7 +111,8 @@ def main():
     cases = load_data()
     if args.questions:
         cases = cases[: args.questions]
-    print(f"loaded {len(cases)} questions, 20 docs, BM25 rerank")
+    print(f"loaded {len(cases)} questions, 20 docs, BM25 rerank"
+          + (f", top {args.top_k} fed to the model" if args.top_k else ""))
 
     tok = model = None
     if not args.ranker_only:
@@ -120,6 +126,11 @@ def main():
         pool = order_docs(case, "start", 20)
         order, scores = rank_docs(case["question"], pool)
         ranked_docs = [pool[i] for i in order]
+        # --top-k: truncate the ranked order before the model reads it.
+        # Ranking is computed over all 20 docs either way; only the
+        # context the model sees changes.
+        fed_docs = (ranked_docs[: args.top_k]
+                    if args.top_k else ranked_docs)
         gold_rank = order.index(0) + 1  # pool index 0 is the gold doc
         record = {
             "id": case["id"],
@@ -132,10 +143,12 @@ def main():
             "reciprocal_rank": 1 / gold_rank,
             "rank_order": order,  # pool indices, best first
             "bm25_scores": [round(s, 4) for s in scores],
+            "top_k": args.top_k,
+            "docs_fed": len(fed_docs),
         }
         if not args.ranker_only:
             reply = run_case(
-                tok, model, case["question"], ranked_docs,
+                tok, model, case["question"], fed_docs,
                 max_new_tokens=40, prompt="direct",
             )
             record["reply"] = reply
