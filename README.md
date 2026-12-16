@@ -43,6 +43,7 @@ python3 -m venv .venv
 .venv/bin/python rerank.py --ranker-only   # ranker metrics only, no model
 .venv/bin/python rerank.py --top-k 5   # rank, then feed only the top 5 docs
 .venv/bin/python rerank.py --top-k 3 --out runs/results-20docs-rerank-top3.jsonl   # top 3 only
+.venv/bin/python rerank.py --top-k 1 --out runs/results-20docs-rerank-top1.jsonl   # top 1 only (floor test)
 .venv/bin/python harness.py --smoke    # 1 question, checks it runs
 ```
 
@@ -83,3 +84,8 @@ printed at the end.
 - 20 documents, BM25 rerank then top 3 only: reader 12/12,
   gold inside the top 3 in 12/12. See
   `docs/lostinthemiddle_20docs_rerank_top3_2026-12-13.md`.
+- 20 documents, BM25 rerank then top 1 only: reader 9/12,
+  the ranker cap. Gold in context 9/9, gold absent 0/3,
+  and the model never refused: two answers from the
+  distractor, one invented. See
+  `docs/lostinthemiddle_20docs_rerank_top1_2026-12-15.md`.
