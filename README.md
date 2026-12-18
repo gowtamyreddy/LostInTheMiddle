@@ -45,6 +45,8 @@ python3 -m venv .venv
 .venv/bin/python rerank.py --top-k 3 --out runs/results-20docs-rerank-top3.jsonl   # top 3 only
 .venv/bin/python rerank.py --top-k 1 --out runs/results-20docs-rerank-top1.jsonl   # top 1 only (floor test)
 .venv/bin/python rerank.py --top-k 1 --prompt abstain --out runs/results-20docs-rerank-top1-abstain.jsonl   # top 1, refuse if absent
+.venv/bin/python entity_rerank.py   # add 3 entity-sharing distractors per question (23 docs), rank, read top 3
+.venv/bin/python entity_rerank.py --ranker-only   # entity-distractor ranker metrics only, no model
 .venv/bin/python harness.py --smoke    # 1 question, checks it runs
 ```
 
@@ -95,3 +97,10 @@ printed at the end.
   false abstentions, gold absent abstained 1/3 and still
   answered from the distractor 2/3. See
   `docs/lostinthemiddle_20docs_rerank_top1_abstain_2026-12-16.md`.
+- 23 documents, 3 entity-sharing distractors added per
+  question, BM25 rerank then top 3 only: gold recall@1
+  fell 9/12 to 2/12, recall@3 12/12 to 8/12, MRR 0.875 to
+  0.415, and reader accuracy at top 3 fell 12/12 to 7/12.
+  All 5 failures came from entity-sharing distractors,
+  none invented. See
+  `docs/lostinthemiddle_rerank_entity_distractors_2026-12-18.md`.
