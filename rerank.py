@@ -103,6 +103,9 @@ def main():
     parser.add_argument("--top-k", type=int, default=None,
                         help="Feed only the top k ranked docs to the "
                         "model (default: all 20)")
+    parser.add_argument("--prompt", choices=["direct", "abstain"],
+                        default="direct",
+                        help="Reader prompt (default: direct)")
     parser.add_argument("--out", default="runs/results-20docs-rerank.jsonl")
     parser.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
@@ -144,12 +147,13 @@ def main():
             "rank_order": order,  # pool indices, best first
             "bm25_scores": [round(s, 4) for s in scores],
             "top_k": args.top_k,
+            "prompt": args.prompt,
             "docs_fed": len(fed_docs),
         }
         if not args.ranker_only:
             reply = run_case(
                 tok, model, case["question"], fed_docs,
-                max_new_tokens=40, prompt="direct",
+                max_new_tokens=40, prompt=args.prompt,
             )
             record["reply"] = reply
             record["correct"] = score(reply, case["answer"])

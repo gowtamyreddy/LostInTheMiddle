@@ -44,6 +44,7 @@ python3 -m venv .venv
 .venv/bin/python rerank.py --top-k 5   # rank, then feed only the top 5 docs
 .venv/bin/python rerank.py --top-k 3 --out runs/results-20docs-rerank-top3.jsonl   # top 3 only
 .venv/bin/python rerank.py --top-k 1 --out runs/results-20docs-rerank-top1.jsonl   # top 1 only (floor test)
+.venv/bin/python rerank.py --top-k 1 --prompt abstain --out runs/results-20docs-rerank-top1-abstain.jsonl   # top 1, refuse if absent
 .venv/bin/python harness.py --smoke    # 1 question, checks it runs
 ```
 
@@ -89,3 +90,8 @@ printed at the end.
   and the model never refused: two answers from the
   distractor, one invented. See
   `docs/lostinthemiddle_20docs_rerank_top1_2026-12-15.md`.
+- 20 documents, BM25 rerank then top 1 only, abstention
+  prompt: reader still 9/12, gold in context 9/9 with no
+  false abstentions, gold absent abstained 1/3 and still
+  answered from the distractor 2/3. See
+  `docs/lostinthemiddle_20docs_rerank_top1_abstain_2026-12-16.md`.

@@ -58,6 +58,13 @@ def build_messages(question, docs, prompt="direct"):
             "format: 'Document N: answer', where N is the "
             "number of the document that answers the question."
         )
+    elif prompt == "abstain":
+        system = (
+            "Answer the question using only the documents "
+            "below. Reply with the answer only. If the "
+            "documents do not contain the answer, reply "
+            "exactly: Not in the document."
+        )
     else:
         system = (
             "Answer the question using only the documents "
@@ -205,7 +212,7 @@ def main():
     parser.add_argument("--model", default=MODEL_ID)
     parser.add_argument("--questions", type=int, default=None)
     parser.add_argument("--num-docs", type=int, default=9)
-    parser.add_argument("--prompt", choices=["direct", "quote", "cite"],
+    parser.add_argument("--prompt", choices=["direct", "quote", "cite", "abstain"],
                         default="direct")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--out", default=None)
