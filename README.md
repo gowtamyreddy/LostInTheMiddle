@@ -47,6 +47,9 @@ python3 -m venv .venv
 .venv/bin/python rerank.py --top-k 1 --prompt abstain --out runs/results-20docs-rerank-top1-abstain.jsonl   # top 1, refuse if absent
 .venv/bin/python entity_rerank.py   # add 3 entity-sharing distractors per question (23 docs), rank, read top 3
 .venv/bin/python entity_rerank.py --ranker-only   # entity-distractor ranker metrics only, no model
+.venv/bin/python -m pip install sentence-transformers   # needed once for the semantic ranker
+.venv/bin/python semantic_rerank.py   # same 23 docs, embedding ranker instead of BM25, read top 3
+.venv/bin/python semantic_rerank.py --ranker-only   # semantic ranker metrics only, no reader
 .venv/bin/python harness.py --smoke    # 1 question, checks it runs
 ```
 
@@ -104,3 +107,10 @@ printed at the end.
   All 5 failures came from entity-sharing distractors,
   none invented. See
   `docs/lostinthemiddle_rerank_entity_distractors_2026-12-18.md`.
+- 23 documents, semantic ranker (all-MiniLM-L6-v2 cosine)
+  instead of BM25, then top 3 only: recall@1 unchanged at
+  2/12, recall@3 8/12 to 9/12, recall@5 12/12, MRR 0.415
+  to 0.493, and reader accuracy at top 3 unchanged at
+  7/12. Relevance ranking cannot tell which disagreeing
+  near-duplicate is right. See
+  `docs/lostinthemiddle_rerank_semantic_2026-12-20.md`.
